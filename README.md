@@ -1,200 +1,75 @@
-# Legacypilot
+# � Legacy Pilot (Dragonpilot 기반) – 한글화 커스터마이징 포크 (Maintained by HyukLee)
 
-This software includes contributions from [dragonpilot](https://github.com/dragonpilot-community/dragonpilot/tree/beta2) and [openpilot](https://github.com/commaai/openpilot).
-
-NOTICE: legacypilot is not affiliated with comma.ai and is not an official comma.ai product. legacypilot is released under the terms of the MIT License. See the LICENSE file for more details.
-
-
-## About
-
-legacypilot is a side project that enables comma.ai EON and Comma Two devices to use the dragonpilot. This project was started after comma.ai deprecated support for the EON in version 0.7.9 and for Comma Two in version 0.8.13.1, in order to provide continued access to these devices.
-
-legacypilot combines the Nuclear Grade Model with the latest openpilot (almost) codebase to create a hybrid solution. With the legacypilot project, we have stripped out nearly 99% of the dragonpilot code.
-
-In summary, legacypilot is based on Openpilot 0.8.16 with the latest vehicle model support from the Openpilot master branch.
-
-Please note that this build is and will always be in the experimental phase and may not be suitable for use as a daily driver.
-
-I recommend using the openpilot [commatwo_master](https://github.com/commaai/openpilot/tree/commatwo_master) branch for your daily driving needs.
-
-
-## Why use legacypilot
-
-I have decided to make this side project open source for users who wish to:
-
-* Port unsupported vehicles
-* Evaluate end-to-end lateral and longitudinal control on previously unsupported vehicles
-* Understand the limitations of legacy devices
-* Experience pure openpilot (without the modifications of dragonpilot)
-* Make their own EON/C2 fork without spending hundreds of hours reverting and testing code.
-
-By making this project open source, I hope to alleviate some of the frustration and complaints about not being able to access the dragonpilot source code.
-
-I encourage users to consider purchasing a [comma 3](https://shop.comma.ai) for the best and up-to-date openpilot experience.
-
-
-## Limitations
-
-* CAN-FD and BODY features are not supported due to outdated libraries in EON/C2 firmware.
-* The driving AI model remains in version 0.8.16, as porting TinyGrad/PyOpenCL requires significant effort.
-* The driver monitoring AI model remains in version 0.8.13.
-* Navigation On Openpilot (NOO) is not supported, as it requires a newer driving model that is not currently available in legacypilot.
-* Services are not optimized for resource usage, and using all services may result in overheating issues.
-* Language files can only be generated in a PC due to missing Qt5 tools.
-
-## Configuration
-
-* Considering performance issues, I have turned off all logging-related services. If anyone needs to use them, they can use `dp_logging` parameter to enable them.
-* If you are not a Comma Two device, you can use the `dp_no_fan_ctrl` parameter to disable fan-related detection and control.
-=======================
-
-
-
-
-
-![](https://i.imgur.com/b0ZyIx5.jpg)
-
-Table of Contents
-=======================
-
-* [What is openpilot?](#what-is-openpilot)
-* [Running in a car](#running-on-a-dedicated-device-in-a-car)
-* [Running on PC](#running-on-pc)
-* [Community and Contributing](#community-and-contributing)
-* [User Data and comma Account](#user-data-and-comma-account)
-* [Safety and Testing](#safety-and-testing)
-* [Directory Structure](#directory-structure)
-* [Licensing](#licensing)
+본 저장소는 comma.ai의 오픈소스 자율주행 소프트웨어인 [`openpilot`](https://github.com/commaai/openpilot)의 유명한 브랜치인 [`dragonpilot`](https://github.com/dragonpilot-community/dragonpilot)을 기반으로, 그 중에서도 구버전 기기(EON/C2 등)와 안정성에 초점을 맞춘 **Legacy Pilot (`lpdp-stable`)**을 다듬어 **한국어 사용자 환경에 적합한 UI 개선 및 시스템 안정성 강화 목적**으로 제작된 개인 포크입니다.
 
 ---
 
-What is openpilot?
-------
+## ✨ 프로젝트 개요
 
-[openpilot](http://github.com/commaai/openpilot) is an open source driver assistance system. Currently, openpilot performs the functions of Adaptive Cruise Control (ACC), Automated Lane Centering (ALC), Forward Collision Warning (FCW), and Lane Departure Warning (LDW) for a growing variety of [supported car makes, models, and model years](docs/CARS.md). In addition, while openpilot is engaged, a camera-based Driver Monitoring (DM) feature alerts distracted and asleep drivers. See more about [the vehicle integration](docs/INTEGRATION.md) and [limitations](docs/LIMITATIONS.md).
+이 프로젝트는 Dragonpilot (Legacy Pilot)의 안정적이고 다재다능한 기능들을 기반으로 다음과 같은 주요 목표를 지향합니다:
 
-<table>
-  <tr>
-    <td><a href="https://youtu.be/NmBfgOanCyk" title="Video By Greer Viau"><img src="https://i.imgur.com/1w8c6d2.jpg"></a></td>
-    <td><a href="https://youtu.be/VHKyqZ7t8Gw" title="Video By Logan LeGrand"><img src="https://i.imgur.com/LnBucik.jpg"></a></td>
-    <td><a href="https://youtu.be/VxiR4iyBruo" title="Video By Charlie Kim"><img src="https://i.imgur.com/4Qoy48c.jpg"></a></td>
-    <td><a href="https://youtu.be/-IkImTe1NYE" title="Video By Aragon"><img src="https://i.imgur.com/04VNzPf.jpg"></a></td>
-  </tr>
-  <tr>
-    <td><a href="https://youtu.be/iIUICQkdwFQ" title="Video By Logan LeGrand"><img src="https://i.imgur.com/b1LHQTy.jpg"></a></td>
-    <td><a href="https://youtu.be/XOsa0FsVIsg" title="Video By PinoyDrives"><img src="https://i.imgur.com/6FG0Bd8.jpg"></a></td>
-    <td><a href="https://youtu.be/bCwcJ98R_Xw" title="Video By JS"><img src="https://i.imgur.com/zO18CbW.jpg"></a></td>
-    <td><a href="https://youtu.be/BQ0tF3MTyyc" title="Video By Tsai-Fi"><img src="https://i.imgur.com/eZzelq3.jpg"></a></td>
-  </tr>
-</table>
+- 🧭 **UI 전면 한글화**: 모든 사용자 인터페이스 요소 및 설정 화면의 텍스트를 자연스러운 한국어로 변환
+- 🪶 **한글 폰트 적용 및 가독성 개선**: 한국어 표시 최적화를 위한 폰트 조정 및 문장 구조 개선
+- 🔒 **시스템 및 주행 안정성 강화**: 기기의 비의도적 종료 방지 등 구형 기기 운용의 답답함을 해소하는 커스텀 로직 적용
 
-
-Running on a dedicated device in a car
-------
-
-To use openpilot in a car, you need four things
-* A supported device to run this software: a [comma three](https://comma.ai/shop/products/three).
-* This software. The setup procedure of the comma three allows the user to enter a URL for custom software.
-  The URL, openpilot.comma.ai will install the release version of openpilot. To install openpilot master, you can use installer.comma.ai/commaai/master, and replacing commaai with another GitHub username can install a fork.
-* One of [the 250+ supported cars](docs/CARS.md). We support Honda, Toyota, Hyundai, Nissan, Kia, Chrysler, Lexus, Acura, Audi, VW, Ford and more. If your car is not supported but has adaptive cruise control and lane-keeping assist, it's likely able to run openpilot.
-* A [car harness](https://comma.ai/shop/products/car-harness) to connect to your car.
-
-We have detailed instructions for [how to mount the device in a car](https://comma.ai/setup).
-
-Running on PC
-------
-
-All openpilot services can run as usual on a PC without requiring special hardware or a car. You can also run openpilot on recorded or simulated data to develop or experiment with openpilot.
-
-With openpilot's tools, you can plot logs, replay drives, and watch the full-res camera streams. See [the tools README](tools/README.md) for more information.
-
-You can also run openpilot in simulation [with the CARLA simulator](tools/sim/README.md). This allows openpilot to drive around a virtual car on your Ubuntu machine. The whole setup should only take a few minutes but does require a decent GPU.
-
-A PC running openpilot can also control your vehicle if it is connected to a [webcam](https://github.com/commaai/openpilot/tree/master/tools/webcam), a [black panda](https://comma.ai/shop/products/panda), and a [harness](https://comma.ai/shop/products/car-harness).
-
-Community and Contributing
-------
-
-openpilot is developed by [comma](https://comma.ai/) and by users like you. We welcome both pull requests and issues on [GitHub](http://github.com/commaai/openpilot). Bug fixes and new car ports are encouraged. Check out [the contributing docs](docs/CONTRIBUTING.md).
-
-Documentation related to openpilot development can be found on [docs.comma.ai](https://docs.comma.ai). Information about running openpilot (e.g. FAQ, fingerprinting, troubleshooting, custom forks, community hardware) should go on the [wiki](https://github.com/commaai/openpilot/wiki).
-
-You can add support for your car by following guides we have written for [Brand](https://blog.comma.ai/how-to-write-a-car-port-for-openpilot/) and [Model](https://blog.comma.ai/openpilot-port-guide-for-toyota-models/) ports. Generally, a car with adaptive cruise control and lane keep assist is a good candidate. [Join our Discord](https://discord.comma.ai) to discuss car ports: most car makes have a dedicated channel.
-
-Want to get paid to work on openpilot? [comma is hiring](https://comma.ai/jobs#open-positions).
-
-And [follow us on Twitter](https://twitter.com/comma_ai).
-
-User Data and comma Account
-------
-
-By default, openpilot uploads the driving data to our servers. You can also access your data through [comma connect](https://connect.comma.ai/). We use your data to train better models and improve openpilot for everyone.
-
-openpilot is open source software: the user is free to disable data collection if they wish to do so.
-
-openpilot logs the road-facing cameras, CAN, GPS, IMU, magnetometer, thermal sensors, crashes, and operating system logs.
-The driver-facing camera is only logged if you explicitly opt-in in settings. The microphone is not recorded.
-
-By using openpilot, you agree to [our Privacy Policy](https://comma.ai/privacy). You understand that use of this software or its related services will generate certain types of user data, which may be logged and stored at the sole discretion of comma. By accepting this agreement, you grant an irrevocable, perpetual, worldwide right to comma for the use of this data.
-
-Safety and Testing
-----
-
-* openpilot observes ISO26262 guidelines, see [SAFETY.md](docs/SAFETY.md) for more details.
-* openpilot has software-in-the-loop [tests](.github/workflows/selfdrive_tests.yaml) that run on every commit.
-* The code enforcing the safety model lives in panda and is written in C, see [code rigor](https://github.com/commaai/panda#code-rigor) for more details.
-* panda has software-in-the-loop [safety tests](https://github.com/commaai/panda/tree/master/tests/safety).
-* Internally, we have a hardware-in-the-loop Jenkins test suite that builds and unit tests the various processes.
-* panda has additional hardware-in-the-loop [tests](https://github.com/commaai/panda/blob/master/Jenkinsfile).
-* We run the latest openpilot in a testing closet containing 10 comma devices continuously replaying routes.
-
-Directory Structure
-------
-    .
-    ├── cereal              # The messaging spec and libs used for all logs
-    ├── common              # Library like functionality we've developed here
-    ├── docs                # Documentation
-    ├── opendbc             # Files showing how to interpret data from cars
-    ├── panda               # Code used to communicate on CAN
-    ├── third_party         # External libraries
-    └── system              # Generic services
-        ├── camerad         # Driver to capture images from the camera sensors
-        ├── clocksd         # Broadcasts current time
-        ├── hardware        # Hardware abstraction classes
-        ├── logcatd         # systemd journal as a service
-        ├── loggerd         # Logger and uploader of car data
-        ├── proclogd        # Logs information from /proc
-        ├── sensord         # IMU interface code
-        └── ubloxd          # u-blox GNSS module interface code
-    └── selfdrive           # Code needed to drive the car
-        ├── assets          # Fonts, images, and sounds for UI
-        ├── athena          # Allows communication with the app
-        ├── boardd          # Daemon to talk to the board
-        ├── car             # Car specific code to read states and control actuators
-        ├── controls        # Planning and controls
-        ├── debug           # Tools to help you debug and do car ports
-        ├── locationd       # Precise localization and vehicle parameter estimation
-        ├── manager         # Daemon that starts/stops all other daemons as needed
-        ├── modeld          # Driving and monitoring model runners
-        ├── monitoring      # Daemon to determine driver attention
-        ├── navd            # Turn-by-turn navigation
-        ├── test            # Unit tests, system tests, and a car simulator
-        └── ui              # The UI
-
-Licensing
-------
-
-openpilot is released under the MIT license. Some parts of the software are released under other licenses as specified.
-
-Any user of this software shall indemnify and hold harmless Comma.ai, Inc. and its directors, officers, employees, agents, stockholders, affiliates, subcontractors and customers from and against all allegations, claims, actions, suits, demands, damages, liabilities, obligations, losses, settlements, judgments, costs and expenses (including without limitation attorneys’ fees and costs) which arise out of, relate to or result from any use of this software by user.
-
-**THIS IS ALPHA QUALITY SOFTWARE FOR RESEARCH PURPOSES ONLY. THIS IS NOT A PRODUCT.
-YOU ARE RESPONSIBLE FOR COMPLYING WITH LOCAL LAWS AND REGULATIONS.
-NO WARRANTY EXPRESSED OR IMPLIED.**
+> 본 프로젝트는 구형 기기(EON/C2) 등 제한된 테스트 환경에서의 검증, 시뮬레이션 및 학술적 탐색을 목적으로 한 커스터마이징입니다.
 
 ---
 
-<img src="https://d1qb2nb5cznatu.cloudfront.net/startups/i/1061157-bc7e9bf3b246ece7322e6ffe653f6af8-medium_jpg.jpg?buster=1458363130" width="75"></img> <img src="https://cdn-images-1.medium.com/max/1600/1*C87EjxGeMPrkTuVRVWVg4w.png" width="225"></img>
+## ⚖️ 법적 고지사항 (Legal Notice)
 
-[![openpilot tests](https://github.com/commaai/openpilot/workflows/openpilot%20tests/badge.svg?event=push)](https://github.com/commaai/openpilot/actions)
-[![codecov](https://codecov.io/gh/commaai/openpilot/branch/master/graph/badge.svg)](https://codecov.io/gh/commaai/openpilot)
+**🚨 본 프로젝트는 어떠한 경우에도 실제 차량 주행에 사용되어서는 안 됩니다.**
+
+2025년 8월 14일 시행되는 개정 「자동차관리법」에 따라,  
+> ⚠️ *“차량의 안전운행에 영향을 미칠 수 있는 전자장치 또는 소프트웨어의 임의 설치·변경은 법률로 금지”*됩니다.
+
+이 저장소에 포함된 모든 소스코드, 리소스, 파생물은 다음 목적에 한해 제한적으로 사용될 수 있습니다:
+
+- 🎓 학술 연구 및 알고리즘 탐색
+- 🧪 시뮬레이션 또는 에뮬레이터 기반 테스트
+- 🛠️ 비상업적 개인 실험
+
+실제 차량에의 적용, 공공도로 주행 등은 **절대적으로 금지**되며,  
+이와 관련하여 발생하는 모든 법적, 민사적, 형사적 책임은 **전적으로 사용자에게 귀속**됩니다.
+
+> This software and its derivatives are intended strictly for non-commercial, academic, and simulation purposes.  
+> In compliance with the amended *Korean Motor Vehicle Management Act* (effective August 14, 2025),  
+> any unauthorized installation or modification of software affecting vehicle safety is strictly prohibited.  
+> The developer assumes **no liability** for any real-world usage or legal consequences resulting from violations of this notice.
+
+---
+
+## 🔧 설치 및 빌드 안내
+
+콤마(comma) 기기(EON/C2 등)에 SSH로 접속한 뒤, 아래의 명령어를 순서대로 입력하여 기존 설치본을 삭제하고 본 저장소의 특정 브랜치(`lp-dp-beta2-test2`)를 복제(Clone)하여 설치할 수 있습니다.
+
+```bash
+cd /data; \
+rm -rf ./openpilot; \
+git clone --depth 1 --recurse-submodules https://github.com/leehyuk1108/openpilot -b lp-dp-beta2-test2; \
+sudo reboot;
+```
+
+> **주의:** 명령어 입력 및 설치 과정은 기존 시스템 버전을 완전히 덮어씌웁니다. 설치 전 필요한 데이터는 백업을 권장합니다.
+
+---
+
+## 🚧 개발 및 유지관리 상태
+
+- 본 프로젝트는 **비정기적 업데이트**를 기반으로 유지되며, UI 등 사용자화된 기능은 예고 없이 변경 또는 제거될 수 있습니다.
+- 공식 OTA 업데이트 등 외부 변경 사항과의 호환성은 보장되지 않습니다.
+- 개발자는 본 프로젝트와 관련하여 **어떠한 기술적 지원 또는 법적 보증을 제공하지 않습니다.**
+
+---
+
+## 📄 라이선스
+
+이 저장소는 upstream 프로젝트와 동일하게 [MIT License](https://opensource.org/licenses/MIT)를 따릅니다.  
+자세한 라이선스 조건은 `LICENSE` 파일을 참조하시기 바랍니다.
+
+---
+
+## 🧾 참고 사항
+
+- 본 저장소는 **비공식 포크**이며, Dragonpilot 커뮤니티 또는 comma.ai와는 공식적인 관련이 없습니다.
+- 개인 사용자화 목적이 강한 포크이므로, 공식 프로젝트에 병합되지 않음을 유의해 주세요.
