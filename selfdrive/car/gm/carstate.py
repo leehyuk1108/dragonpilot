@@ -51,6 +51,9 @@ class CarState(CarStateBase):
     )
     ret.vEgoRaw = mean([ret.wheelSpeeds.fl, ret.wheelSpeeds.fr, ret.wheelSpeeds.rl, ret.wheelSpeeds.rr])
     ret.vEgo, ret.aEgo = self.update_speed_kf(ret.vEgoRaw)
+    # 계기판 속도 맞춤(lp-dp-beta2 cluster_speed_calibrated 보정식, 단위 m/s).
+    # 예전에는 vEgo 자체를 바꿨지만, 여기서는 화면에 보이는 vEgoCluster만 바꾸고 제어에 쓰는 vEgo는 실제 속도로 둔다.
+    ret.vEgoCluster = max(0.000608451675288002 * ret.vEgo**2 + 1.0732665824213932 * ret.vEgo - 4.121049230272518 + 15 * CV.KPH_TO_MS, 0.)
     # sample rear wheel speeds, standstill=True if ECM allows engagement with brake
     ret.standstill = ret.wheelSpeeds.rl <= STANDSTILL_THRESHOLD and ret.wheelSpeeds.rr <= STANDSTILL_THRESHOLD
 
