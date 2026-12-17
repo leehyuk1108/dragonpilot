@@ -4,6 +4,9 @@ dragonpilot `d2`(EON/C2용 Legacypilot, 2024-04-18 빌드)에 예전 `lp-dp-beta
 원본 그대로의 `d2`는 같은 저장소의 `d2` 브랜치에 있습니다.
 
 ## 바뀐 점
+* **GM 차가 아예 안 켜지던 원본 d2 버그 수정**: 원본 d2의 GM `carstate.py`가 DBC에 없는 `EBCMWheelSpdRear.MovingBackward` 신호를 읽어서,
+  제어 프로그램이 첫 순간에 죽고 화면에 "openpilot Unavailable / Waiting for controls to start"만 떴습니다(트레일블레이저뿐 아니라 모든 GM).
+  최신 오픈파일럿처럼 뒷바퀴 방향 신호(`RLWheelDir`·`RRWheelDir`가 2면 후진)로 판단하게 고쳤습니다.
 * 트레일블레이저 자동 인식: 트레일블레이저가 보내는 CAN 메시지는 모두 실버라도 지문 안에 들어 있어서 원본 d2에서는 실버라도로 잡힙니다.
   한국 트레일블레이저 실차 지문과 예전 미국형 지문을 넣고, 실버라도와 트레일블레이저만 남으면 트레일블레이저로 고르게 했습니다.
 * 계기판 속도 맞춤: 예전 `cluster_speed_calibrated` 보정식을 화면 속도(`vEgoCluster`)에만 씁니다. 제어에 쓰는 속도(`vEgo`)는 실제 속도 그대로입니다.

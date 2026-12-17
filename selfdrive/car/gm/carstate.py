@@ -33,7 +33,9 @@ class CarState(CarStateBase):
     self.cruise_buttons = pt_cp.vl["ASCMSteeringButton"]["ACCButtons"]
     self.buttons_counter = pt_cp.vl["ASCMSteeringButton"]["RollingCounter"]
     self.pscm_status = copy.copy(pt_cp.vl["PSCMStatus"])
-    self.moving_backward = pt_cp.vl["EBCMWheelSpdRear"]["MovingBackward"] != 0
+    # d2의 DBC에는 MovingBackward 신호가 없어(RLWheelDir·RRWheelDir만 있음) 첫 update에서 KeyError로 controlsd가 죽었다.
+    # 최신 오픈파일럿과 같이 뒷바퀴 방향 신호로 판단한다: 2 = Reverse (3 Unsupported가 나오는 차가 있어 2만 본다).
+    self.moving_backward = pt_cp.vl["EBCMWheelSpdRear"]["RLWheelDir"] == 2 or pt_cp.vl["EBCMWheelSpdRear"]["RRWheelDir"] == 2
 
     # Variables used for avoiding LKAS faults
     self.loopback_lka_steering_cmd_updated = len(loopback_cp.vl_all["ASCMLKASteeringCmd"]["RollingCounter"]) > 0
