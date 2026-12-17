@@ -508,8 +508,8 @@ EVENTS: Dict[int, Dict[str, Union[Alert, AlertCallbackType]]] = {
   EventName.resumeRequired: {
     ET.WARNING: Alert(
       _("Press Resume to Exit Standstill"),
-      "",
-      AlertStatus.userPrompt, AlertSize.small,
+      _("Press Brake to Release"),
+      AlertStatus.userPrompt, AlertSize.full,
       Priority.MID, VisualAlert.none, AudibleAlert.none, .2),
   },
 

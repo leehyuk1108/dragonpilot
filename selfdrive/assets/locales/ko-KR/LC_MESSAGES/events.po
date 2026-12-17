@@ -19,7 +19,7 @@ msgstr ""
 
 #: ../selfdrive/controls/lib/events.py:152
 msgid "openpilot Unavailable"
-msgstr "오픈파일럿 사용불가"
+msgstr "현재 오픈파일럿 사용이 불가능합니다"
 
 #: ../selfdrive/controls/lib/events.py:161
 #: ../selfdrive/controls/lib/events.py:176
@@ -27,9 +27,8 @@ msgid "TAKE CONTROL IMMEDIATELY"
 msgstr "핸들을 잡아주세요"
 
 #: ../selfdrive/controls/lib/events.py:171
-#, fuzzy
 msgid "openpilot will disengage"
-msgstr "오픈파일럿 사용불가"
+msgstr "오픈파일럿이 곧 비활성화됩니다"
 
 #: ../selfdrive/controls/lib/events.py:198
 msgid "Always keep hands on wheel and eyes on road"
@@ -40,14 +39,14 @@ msgid "WARNING: This branch is not tested"
 msgstr "경고: 이 Branch는 테스트되지 않았습니다"
 
 #: ../selfdrive/controls/lib/events.py:238
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Drive above {speed} to engage"
-msgstr "%(speed)d %(unit)s 이상의 속도로 주행하세요"
+msgstr "{speed} 이상으로 주행하면 활성화됩니다"
 
 #: ../selfdrive/controls/lib/events.py:243
-#, fuzzy, python-format
+#, python-format
 msgid "Steer Unavailable Below %s"
-msgstr "%d %s 이하에서는 조향제어가 불가합니다"
+msgstr "조향 비활성화(%s이하)"
 
 #: ../selfdrive/controls/lib/events.py:250
 #, fuzzy
@@ -60,14 +59,14 @@ msgid "Calibration"
 msgstr "캘리브레이션 진행 중"
 
 #: ../selfdrive/controls/lib/events.py:252
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "{word} in Progress: {perc}%"
-msgstr "캘리브레이션 진행중: %d%%"
+msgstr "캘리브레이션 진행중:{perc}%"
 
 #: ../selfdrive/controls/lib/events.py:253
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Drive Above {speed}"
-msgstr "%(speed)d %(unit)s 이상의 속도로 주행하세요"
+msgstr "{speed} 이상으로 주행하세요"
 
 #: ../selfdrive/controls/lib/events.py:260
 msgid "Poor GPS reception"
@@ -117,18 +116,17 @@ msgstr "하네스 오작동"
 #: ../selfdrive/controls/lib/events.py:301
 #, python-brace-format
 msgid "Remount Device (Pitch: {pitch:.1f}°, Yaw: {yaw:.1f}°)"
-msgstr ""
+msgstr "기기의 각도를 조정해주세요 (Pitch: {pitch:.1f}°, Yaw: {yaw:.1f}°)"
 
 #: ../selfdrive/controls/lib/events.py:302
-#, fuzzy
 msgid "Calibration Invalid"
-msgstr "캘리브레이션 진행 중"
+msgstr "캘리브레이션 필요"
 
 #: ../selfdrive/controls/lib/events.py:309
 #: ../selfdrive/controls/lib/events.py:710
 #: ../selfdrive/controls/lib/events.py:711
 msgid "System Overheated"
-msgstr "시스템이 과열되었습니다"
+msgstr "시스템이 과열됐습니다"
 
 #: ../selfdrive/controls/lib/events.py:313
 #, fuzzy
@@ -152,14 +150,13 @@ msgstr ""
 #: ../selfdrive/controls/lib/events.py:322
 #: ../selfdrive/controls/lib/events.py:795
 #: ../selfdrive/controls/lib/events.py:796
-#, fuzzy
 msgid "Driving Model Lagging"
-msgstr "주행 모델 지연"
+msgstr "오픈파일럿이 불안정합니다"
 
 #: ../selfdrive/controls/lib/events.py:322
 #, python-format, python-brace-format
 msgid "{frame_drop_perc:.1f}% frames dropped"
-msgstr ""
+msgstr "{frame_drop_perc:.1f}% 프레임 떨어짐"
 
 #: ../selfdrive/controls/lib/events.py:326
 #, fuzzy
@@ -224,12 +221,12 @@ msgstr "오픈파일럿 사용을 위해 LKAS를 끄세요"
 #: ../selfdrive/controls/lib/events.py:409
 #: ../selfdrive/controls/lib/events.py:418
 msgid "BRAKE!"
-msgstr "브레이크!"
+msgstr "AEB 작동함"
 
 #: ../selfdrive/controls/lib/events.py:410
 #: ../selfdrive/controls/lib/events.py:413
 msgid "Stock AEB: Risk of Collision"
-msgstr "순정 AEB: 충돌 위험"
+msgstr "충돌 위기가 있어 순정AEB가 작동했습니다"
 
 #: ../selfdrive/controls/lib/events.py:419
 msgid "Risk of Collision"
@@ -253,33 +250,30 @@ msgstr "조향제어가 일시적으로 비활성화 되었습니다"
 #: ../selfdrive/controls/lib/events.py:457
 #: ../selfdrive/controls/lib/events.py:465
 msgid "Pay Attention"
-msgstr ""
+msgstr "운전에 집중하세요"
 
 #: ../selfdrive/controls/lib/events.py:466
 #: ../selfdrive/controls/lib/events.py:474
-#, fuzzy
 msgid "Driver Distracted"
-msgstr "운전자 전방주시 불안"
+msgstr "운전자 부주의 감지됨"
 
 #: ../selfdrive/controls/lib/events.py:473
 #: ../selfdrive/controls/lib/events.py:497
 msgid "DISENGAGE IMMEDIATELY"
-msgstr "경고: 조향제어가 즉시 해제됩니다"
+msgstr "오픈파일럿 비활성화"
 
 #: ../selfdrive/controls/lib/events.py:481
-#, fuzzy
 msgid "Touch Steering Wheel: No Face Detected"
-msgstr "핸들을 터치하세요: 모니터링 없음"
+msgstr "핸들을 잡아주세요 : 운전자 얼굴 감지 안됨"
 
 #: ../selfdrive/controls/lib/events.py:489
 msgid "Touch Steering Wheel"
-msgstr ""
+msgstr "핸들을 잡아주세요"
 
 #: ../selfdrive/controls/lib/events.py:490
 #: ../selfdrive/controls/lib/events.py:498
-#, fuzzy
 msgid "Driver Unresponsive"
-msgstr "운전자 모니터링 없음"
+msgstr "운전자 응답 없음"
 
 #: ../selfdrive/controls/lib/events.py:505
 msgid "TAKE CONTROL"
@@ -287,40 +281,35 @@ msgstr "핸들을 잡아주세요"
 
 #: ../selfdrive/controls/lib/events.py:506
 msgid "Resume Driving Manually"
-msgstr "수동으로 재출발 하세요"
+msgstr "직접 운전을 진행해주세요"
 
 #: ../selfdrive/controls/lib/events.py:513
-#, fuzzy
 msgid "Press Resume to Exit Standstill"
-msgstr "재출발을 위해 RES버튼을 누르세요"
+msgstr "오토홀드"
 
 #: ../selfdrive/controls/lib/events.py:525
-#, fuzzy
 msgid "Steer Left to Start Lane Change Once Safe"
-msgstr "차선 변경을 위해 핸들을 좌측으로 살짝 돌리세요"
+msgstr "좌측의 안전을 확인하세요"
 
 #: ../selfdrive/controls/lib/events.py:533
-#, fuzzy
 msgid "Steer Right to Start Lane Change Once Safe"
-msgstr "차선 변경을 위해 핸들을 우측으로 살짝 돌리세요"
+msgstr "우측의 안전을 확인하세요"
 
 #: ../selfdrive/controls/lib/events.py:541
-#, fuzzy
 msgid "Car Detected in Blindspot"
-msgstr "측면 차량 접근 중"
+msgstr "차선 변경 불가 구간이 감지되었습니다"
 
 #: ../selfdrive/controls/lib/events.py:549
-#, fuzzy
 msgid "Changing Lanes"
-msgstr "차선 변경 중"
+msgstr "차선 변경중"
 
 #: ../selfdrive/controls/lib/events.py:557
 msgid "Take Control"
-msgstr ""
+msgstr "핸들을 잡아주세요"
 
 #: ../selfdrive/controls/lib/events.py:558
 msgid "Turn Exceeds Steering Limit"
-msgstr ""
+msgstr "조향각 한도에 도달했습니다"
 
 #: ../selfdrive/controls/lib/events.py:565
 #, fuzzy
@@ -377,9 +366,8 @@ msgid "Pedal Pressed"
 msgstr "시작 중 페달 밟음"
 
 #: ../selfdrive/controls/lib/events.py:630
-#, fuzzy
 msgid "Release Brake to Engage"
-msgstr "파킹브레이크 체결 됨"
+msgstr "브레이크에서 발을 떼면 활성화됩니다"
 
 #: ../selfdrive/controls/lib/events.py:658
 #, fuzzy
@@ -413,7 +401,7 @@ msgstr "스피커를 찾을 수 없습니다"
 
 #: ../selfdrive/controls/lib/events.py:705
 msgid "Distraction Level Too High"
-msgstr "운전자 전방주시 매우 불안"
+msgstr "운전자 부주의 감지됨"
 
 #: ../selfdrive/controls/lib/events.py:715
 #: ../selfdrive/controls/lib/events.py:716
@@ -427,28 +415,25 @@ msgid "Calibration Invalid: Remount Device & Recalibrate"
 msgstr "캘리브레이션 유효하지 않음: 장치 위치 조정 및 재 캘리브레이션"
 
 #: ../selfdrive/controls/lib/events.py:732
-#, fuzzy
 msgid "Calibration Incomplete"
-msgstr "캘리브레이션 진행 중"
+msgstr "캘리브레이션이 진행중입니다"
 
 #: ../selfdrive/controls/lib/events.py:733
 msgid "Calibration in Progress"
-msgstr "캘리브레이션 진행 중"
+msgstr "캘리브레이션이 진행중입니다"
 
 #: ../selfdrive/controls/lib/events.py:738
-#, fuzzy
 msgid "Device Remount Detected: Recalibrating"
-msgstr "캘리브레이션 유효하지 않음: 장치 위치 조정 및 재 캘리브레이션"
+msgstr "기기 각도 변화 감지됨 : 캘리브레이션 진행중"
 
 #: ../selfdrive/controls/lib/events.py:739
-#, fuzzy
 msgid "Remount Detected: Recalibrating"
-msgstr "캘리브레이션 유효하지 않음: 장치 위치 조정 및 재 캘리브레이션"
+msgstr "기기 각도 변화 감지됨 : 캘리브레이션 진행중"
 
 #: ../selfdrive/controls/lib/events.py:743
 #: ../selfdrive/controls/lib/events.py:744
 msgid "Door Open"
-msgstr "도어가 열려있습니다"
+msgstr "차량의 문이 열려있습니다."
 
 #: ../selfdrive/controls/lib/events.py:748
 #: ../selfdrive/controls/lib/events.py:749
@@ -458,7 +443,7 @@ msgstr "안전벨트를 체결하세요"
 #: ../selfdrive/controls/lib/events.py:753
 #: ../selfdrive/controls/lib/events.py:754
 msgid "Electronic Stability Control Disabled"
-msgstr ""
+msgstr "차량의 전자제어장치가 비활성화 되어 있습니다"
 
 #: ../selfdrive/controls/lib/events.py:758
 #: ../selfdrive/controls/lib/events.py:759
@@ -564,19 +549,18 @@ msgstr "LKAS 오류: 차량을 재시작하세요"
 
 #: ../selfdrive/controls/lib/events.py:892
 msgid "LKAS Fault: Restart the car to engage"
-msgstr "LKAS 오류: 시작을 위해 차량을 재시작하세요"
+msgstr "LKAS 오류: 활성화하려면 차량을 재시작하세요"
 
 #: ../selfdrive/controls/lib/events.py:898
-#, fuzzy
 msgid ""
 "Reverse\n"
 "Gear"
-msgstr "후진 기어"
+msgstr "기어 R"
 
 #: ../selfdrive/controls/lib/events.py:902
 #: ../selfdrive/controls/lib/events.py:903
 msgid "Reverse Gear"
-msgstr "후진 기어"
+msgstr "기어 R"
 
 #: ../selfdrive/controls/lib/events.py:909
 msgid "Cruise Is Off"
@@ -620,13 +604,12 @@ msgid "Slow down to engage"
 msgstr "시작을 위해 차량의 속도를 낮추세요"
 
 #: ../selfdrive/controls/lib/events.py:954
-#, fuzzy
 msgid "LKAS Disabled: Enable LKAS to engage"
-msgstr "LKAS 오류: 시작을 위해 차량을 재시작하세요"
+msgstr "LKAS 비활성화됨: 오픈파일럿을 활성화 하려면 LKAS를 활성화하세요."
 
 #: ../selfdrive/controls/lib/events.py:955
 msgid "LKAS Disabled"
-msgstr ""
+msgstr "LKAS 비활성화됨."
 
 #: ../selfdrive/controls/lib/events.py:959
 msgid "Vehicle Sensors Invalid"
@@ -781,3 +764,12 @@ msgstr "운전자 전방주시 불안"
 
 #~ msgid "Please Connect to Internet"
 #~ msgstr "인터넷에 연결하세요"
+
+#: ../selfdrive/controls/lib/events.py
+msgid "Press Brake to Release"
+msgstr "브레이크를 밟으면 해제됩니다"
+
+#: ../selfdrive/controls/lib/events.py:243
+#, python-brace-format
+msgid "Steer Unavailable Below {speed}"
+msgstr "조향 비활성화({speed}이하)"
