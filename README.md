@@ -1,3 +1,28 @@
+# lp-dp-d2 (HyukLee 한국어 포크)
+
+dragonpilot `d2`(EON/C2용 Legacypilot, 2024-04-18 빌드)에 예전 `lp-dp-beta2` 브랜치에서 하던 수정을 옮긴 브랜치입니다.
+원본 그대로의 `d2`는 같은 저장소의 `d2` 브랜치에 있습니다.
+
+## 바뀐 점
+* 트레일블레이저 자동 인식: 트레일블레이저가 보내는 CAN 메시지는 모두 실버라도 지문 안에 들어 있어서 원본 d2에서는 실버라도로 잡힙니다.
+  한국 트레일블레이저 실차 지문과 예전 미국형 지문을 넣고, 실버라도와 트레일블레이저만 남으면 트레일블레이저로 고르게 했습니다.
+* 계기판 속도 맞춤: 예전 `cluster_speed_calibrated` 보정식을 화면 속도(`vEgoCluster`)에만 씁니다. 제어에 쓰는 속도(`vEgo`)는 실제 속도 그대로입니다.
+* 한국어 경고 문구: 예전에 다듬은 문구를 `selfdrive/assets/locales/ko-KR/LC_MESSAGES/events.po`에 넣었습니다. 설정에서 언어를 한국어로 두면 나옵니다.
+* 정차 알림: 전체 화면에 "오토홀드 / 브레이크를 밟으면 해제됩니다"로 띄웁니다.
+* 연결·해제 소리: 예전처럼 무음입니다. 경고음(즉시 해제, 운전자 모니터링 등)은 그대로입니다.
+
+## 설치 (EON/C2, SSH 접속 뒤)
+```bash
+cd /data && rm -rf ./openpilot && git clone https://github.com/leehyuk1108/dragonpilot.git -b lp-dp-d2 --single-branch --depth=1 openpilot && reboot
+```
+
+자동 인식이 안 되면 차종을 직접 정할 수 있습니다.
+```bash
+echo -n "CHEVROLET TRAILBLAZER 2021" > /data/params/d/dp_car_assigned && reboot
+```
+
+---
+
 # Legacypilot
 
 This software includes contributions from [dragonpilot](https://github.com/dragonpilot-community/dragonpilot/tree/beta2) and [openpilot](https://github.com/commaai/openpilot).
