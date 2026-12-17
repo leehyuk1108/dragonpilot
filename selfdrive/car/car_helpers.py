@@ -16,6 +16,15 @@ from openpilot.selfdrive.car import gen_empty_fingerprint
 
 FRAME_FINGERPRINT = 100  # 1s
 
+# 지문이 다른 차의 부분집합이라 끝까지 후보 둘이 남는 경우에 고를 차.
+# 트레일블레이저의 메시지는 모두 실버라도 지문 안에 있다. 진짜 실버라도라면 실버라도에만 있는
+# 메시지(0xD0, 0x101 등 20개)로 트레일블레이저가 곧 탈락하므로, 포기 직전(약 1.9초)까지 이 둘만
+# 남아 있으면 트레일블레이저로 본다.
+AMBIGUOUS_FINGERPRINTS = {
+  frozenset({"CHEVROLET SILVERADO 1500 2020", "CHEVROLET TRAILBLAZER 2021"}): "CHEVROLET TRAILBLAZER 2021",
+}
+FRAME_AMBIGUOUS_FINGERPRINT = 190
+
 EventName = car.CarEvent.EventName
 
 
@@ -106,6 +115,8 @@ def can_fingerprint(next_can: Callable) -> Tuple[Optional[str], Dict[int, dict]]
       if len(candidate_cars[b]) == 1 and frame > FRAME_FINGERPRINT:
         # fingerprint done
         car_fingerprint = candidate_cars[b][0]
+      elif frame > FRAME_AMBIGUOUS_FINGERPRINT and frozenset(candidate_cars[b]) in AMBIGUOUS_FINGERPRINTS:
+        car_fingerprint = AMBIGUOUS_FINGERPRINTS[frozenset(candidate_cars[b])]
 
     # bail if no cars left or we've been waiting for more than 2s
     failed = (all(len(cc) == 0 for cc in candidate_cars.values()) and frame > FRAME_FINGERPRINT) or frame > 200
